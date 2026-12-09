@@ -65,6 +65,24 @@ button:hover {
   background: #337ecc;
 }
 
+#filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  background: #f0f2f5;
+  color: #606266;
+}
+
+.filter-btn.active {
+  background: #409eff;
+  color: #fff;
+}
+
 #task-list {
   list-style: none;
 }

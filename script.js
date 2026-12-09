@@ -2,12 +2,22 @@ const form = document.getElementById('task-form');
 const input = document.getElementById('task-input');
 const list = document.getElementById('task-list');
 const count = document.getElementById('task-count');
+const filterButtons = document.querySelectorAll('.filter-btn');
 
 let tasks = [];
+let currentFilter = 'all';
 
 function render() {
   list.innerHTML = '';
-  tasks.forEach((task, index) => {
+  const visibleTasks = tasks
+    .map((task, index) => ({ task, index }))
+    .filter(({ task }) => {
+      if (currentFilter === 'active') return !task.done;
+      if (currentFilter === 'done') return task.done;
+      return true;
+    });
+
+  visibleTasks.forEach(({ task, index }) => {
     const li = document.createElement('li');
     if (task.done) li.classList.add('done');
 
@@ -27,6 +37,15 @@ function render() {
 
   count.textContent = `共 ${tasks.length} 项任务`;
 }
+
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    currentFilter = button.dataset.filter;
+    filterButtons.forEach((btn) => btn.classList.remove('active'));
+    button.classList.add('active');
+    render();
+  });
+});
 
 function addTask(title) {
   tasks.push({ title, done: false });
