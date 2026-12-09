@@ -1,0 +1,16 @@
+# 依赖目录
+node_modules/
+
+# 编辑器 / 系统文件
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+
+# 临时文件
+*.tmp
+
+# 本地演示用的远程仓库
+.remote-repo.git/

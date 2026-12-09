@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的任务清单</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>我的任务清单</h1>
+      <p class="subtitle">一个用于练习 Git 的示例 Web 项目</p>
+    </header>
+
+    <form id="task-form">
+      <input type="text" id="task-input" placeholder="输入一个新任务..." autocomplete="off">
+      <button type="submit">添加</button>
+    </form>
+
+    <ul id="task-list"></ul>
+
+    <footer>
+      <span id="task-count">共 0 项任务</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
